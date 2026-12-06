@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(StudentNotFoundException.class)
+    @ExceptionHandler({StudentNotFoundException.class, CourseNotFoundException.class})
     
 
     public ResponseEntity<ErrorResponse> handleStudentNotFound(
-            StudentNotFoundException exception) {
+            RuntimeException exception) {
 
         // 创建一个 HTTP 响应：
         // status(HttpStatus.NOT_FOUND)：设置 HTTP 状态码为 404

@@ -1,6 +1,7 @@
 package org.project.student_management_system.controller;
 
 import org.junit.jupiter.api.Test;
+import org.project.student_management_system.repository.CourseRepository;
 import org.project.student_management_system.repository.StudentRepository;
 import org.project.student_management_system.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +27,9 @@ class StudentErrorHandlingTest {
 
     @MockitoBean
     private StudentRepository repository;
+
+    @MockitoBean
+    private CourseRepository courseRepository;
 
     @Test
     void missingStudentReturns404ForReadUpdateAndDelete() throws Exception {
